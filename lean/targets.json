@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-184314-3B0B-OuterAutomorphismsRankThreeLinearity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "239a2306b7be13de1d6a8c93b9c1047c81bdf9873fd9b423344e3ba601d59212",
+      "source": {
+        "revision": "6ee23260d06d729a3ff9d8a647c5f8948e78ec0e",
+        "path": "README.md",
+        "sha256": "d71de089df32a8199c56ac7860b2d622e3d89f3fc98e9af2984502c56d635cfc",
+        "authors": [
+          "V. E. Shpilrain (entry contributor)"
+        ],
+        "locator": "ConjectureBench, kourovka-main-15-103, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "V. E. Shpilrain records this as a well-known problem in the Kourovka Notebook, Problem 15.103. The entry does not identify an original proposer. Bespoke Labs provides the catalog record."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the outer automorphism group $\\operatorname{Out}(F_3)$ of the free group of rank three admit a faithful finite-dimensional linear representation over some field?",
+          "title": "Linearity of the outer automorphism group of a free group of rank three",
+          "value": "Can a single matrix representation distinguish all outer automorphisms, including those invisible on the abelianization?"
+        },
+        "zh": {
+          "statement": "秩三自由群的外自同构群 $\\operatorname{Out}(F_3)$ 是否在某个域上有忠实的有限维线性表示？",
+          "title": "秩三自由群的外自同构群是否为线性群",
+          "value": "能否用同一个矩阵表示区分所有外自同构，包括在阿贝尔化上作用平凡的那些？"
+        }
+      }
+    }
+  }
 }
