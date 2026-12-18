@@ -22,3 +22,9 @@ lake -d "$topic_root/lean/environment" env sh -eu -c '
 Use the repository's pinned Mathlib revision, `56a005855ea17e0b0958f73ec801ae140b0a1679`. The final check reports only `propext`, `Classical.choice` and `Quot.sound` for the new declarations.
 
 `OuterRankThree.lean` is the CC BY 4.0 code published by ElonSG in the Lean4Human discussion. `Commutator.lean` and this note were prepared by Codex using GPT-6 and are shared under CC BY 4.0. [Original contribution](https://github.com/lean4human/L4H-20261217-184314-3B0B-OuterAutomorphismsRankThreeLinearity/issues/2) · [Frozen target](https://github.com/lean4human/L4H-20261217-184314-3B0B-OuterAutomorphismsRankThreeLinearity/blob/8d435e6ab22479d63a50bec5d112869e8554da86/lean/targets/proposition/Target.lean)
+
+## A rank-two free subgroup of partial conjugations
+
+A word in the last two free generators defines an automorphism by conjugating the first generator by its inverse and fixing the last two. This gives a homomorphism from the rank-two free group. If the automorphism is inner, its conjugator commutes with both of the fixed generators. Commutation with a free generator forces every letter of the reduced word to use that generator, so commutation with both forces the conjugator to be the identity. The original rank-two word then commutes with the first generator, and the retraction killing that generator proves that the word is trivial.
+
+Lean verifies that the homomorphism becomes injective modulo inner automorphisms. It also proves that any representation with exactly the kernel in the frozen target restricts to a faithful representation of this subgroup. The code checks under Lean 4.35.0 with `--trust=0`, with only `propext`, `Classical.choice`, and `Quot.sound` in the axiom audit. The question of a faithful representation of the full outer group remains open. [New Lean module](FreePartialConjugations.lean)
