@@ -9,3 +9,13 @@ The centralizer of a nonscalar two-by-two matrix over a field is commutative. Th
 Thus the image of $I_a$ in dimension two must be scalar. Conjugating by the image of $P_{ab}$ now gives the same image for $I_b$. This contradicts the exponent of $a$, since $I_a$ sends $a$ to $a^{-1}$ and $I_b$ fixes $a$.
 
 Use Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Put this directory and the built dependency libraries on `LEAN_PATH`. From this directory, compile the frozen target with `lean --trust=0 -DwarningAsError=true -o Target.olean ../../lean/targets/proposition/Target.lean`. Compile `MatrixCentralizer` and `DimensionTwo` in that order with `lean --trust=0 -DwarningAsError=true -o MODULE.olean MODULE.lean`. The declarations use `propext`, `Classical.choice` and `Quot.sound`. The original research files are available under CC BY 4.0. [License](https://creativecommons.org/licenses/by/4.0/)
+
+## Rank inequality for the product of two linear maps
+
+For endomorphisms $X,Y$ of a finite-dimensional vector space $V$, assume the images of $X-I$ and $Y-I$ span $V$ and their kernels intersect trivially. Then
+$$
+2\dim V\leq\operatorname{rank}(X-I)+\operatorname{rank}(Y-I)+\operatorname{rank}(XY-I).
+$$
+On the fixed space of $XY$, the map $Y-I$ lands in the intersection of the two images and is injective. The dimension formula for this intersection and rank-nullity give the inequality. The case of equal ranks gives the bound used by AlyciaBHZ and collaborators in their written dimension-twelve argument. Over the rationals, the diagonal maps with entries $(1,-1,-1)$ and $(-1,1,-1)$ attain equality with all three ranks equal to two.
+
+Lean 4.35.0 checked the rank inequality in ProductFixedSpaceRank.lean under the pinned Mathlib, using trust level zero and treating warnings as errors. The group-specific dimension-twelve proof and the general existence question remain open for Lean verification. This formalization was prepared with Codex using GPT-6 under CC BY 4.0. [Rank argument and credit](https://github.com/lean4human/L4H-20261217-184314-3B0B-OuterAutomorphismsRankThreeLinearity/issues/2#issuecomment-7924963323) · [Written proof](https://github.com/AlyciaBHZ/L4H-20261217-184314-3B0B-OuterAutomorphismsRankThreeLinearity/blob/ab72b1ecabf00f8c4b355e54c4e584001bddc1e9/research/OuterTwelve.tex)
